@@ -425,3 +425,22 @@
   } else { start(); }
   win.addEventListener('click',function(){ play(); });
 })();
+
+// 主题切换：春节鎏金 ↔ 南孚国际版高端风（近黑冷白电蓝），localStorage 记忆
+(function(){
+  var KEY='zfc-theme', root=document.documentElement, btn=document.getElementById('themeToggle');
+  if(!btn) return;
+  var label=btn.querySelector('.tt-label');
+  function apply(t,name){
+    if(t==='nanfu'){root.setAttribute('data-theme','nanfu');if(label)label.textContent='新春';btn.title='切换到春节主题';}
+    else{root.removeAttribute('data-theme');if(label)label.textContent='换肤';btn.title='切换到南孚高端主题';}
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(KEY);}catch(e){}
+  apply(saved);
+  btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='nanfu'?'spring':'nanfu';
+    apply(next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  });
+})();

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="庆祝无锡地铁4号线二期于2026年12月14日正式开通运营 · 6站8.3公里 · 浪漫紫列车 · 附无锡地铁后期规划一览">
+<title>轨道上的无锡 · 4号线二期开通纪念</title>
+<meta name="theme-color" content="#1a0b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a0b2e'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-weight='bold' font-size='34' fill='%23c9a6ff' text-anchor='middle'%3E4%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ 设计令牌：阿紫 · 深空紫金 ============ */
+:root{
+  --bg:#0a0612; --bg2:#120a22; --panel:rgba(28,16,52,.66);
+  --ink:#f2ecff; --dim:#a99cc6; --muted:#7d6f9c;
+  --pur:#a56cff;        /* 阿紫主色 */
+  --pur-lt:#d5b8ff; --pur-dp:#6d3bd1;
+  --gold:#e8c66a; --gold-lt:#ffe6a6;
+  --cyan:#6fe3ff;
+  --line:rgba(165,108,255,.3);
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Roboto Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(90% 60% at 50% -10%,rgba(109,59,209,.3),transparent 62%),
+    radial-gradient(70% 50% at 108% 30%,rgba(111,227,255,.08),transparent 60%),
+    radial-gradient(80% 50% at -8% 80%,rgba(165,108,255,.12),transparent 62%),
+    linear-gradient(180deg,#120a22 0%,#0a0612 55%,#07040d 100%);
+  color:var(--ink);font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(213,184,255,.1) 1px,transparent 1.4px),linear-gradient(rgba(165,108,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(165,108,255,.05) 1px,transparent 1px);
+  background-size:120px 150px,72px 72px,72px 72px;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4.5vw,48px);position:relative;z-index:1}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(10,6,18,.72);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.tb-brand{font-weight:900;letter-spacing:.06em;font-size:16px;color:var(--pur-lt);white-space:nowrap}
+.tb-brand i{font-style:normal;color:var(--gold)}
+.topbar nav{display:flex;gap:clamp(12px,2.5vw,28px);font-size:13px;color:var(--dim);white-space:nowrap}
+.topbar nav a{transition:color .25s}
+.topbar nav a:hover{color:var(--gold-lt)}
+.tb-back{color:var(--dim);border:1px solid var(--line);border-radius:16px;padding:3px 12px;font-size:12px;transition:color .25s,border-color .25s}
+.tb-back:hover{color:var(--gold-lt);border-color:var(--gold)}
+
+/* ---------- 英雄区 ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(70px,12vw,140px) 0 clamp(56px,8vw,96px)}
+.hero::before{ /* 巨型环形换乘圈背景 */
+  content:"";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  width:min(92vw,860px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(165,108,255,.18);
+  box-shadow:0 0 0 60px rgba(165,108,255,.03),0 0 0 130px rgba(165,108,255,.02),inset 0 0 120px rgba(109,59,209,.16);
+  pointer-events:none;
+}
+.hero::after{ /* 旋转能量弧 */
+  content:"";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  width:min(76vw,700px);aspect-ratio:1;border-radius:50%;
+  border:2px solid transparent;border-top-color:rgba(213,184,255,.5);border-right-color:rgba(232,198,106,.28);
+  animation:spin 26s linear infinite;pointer-events:none;
+}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero .wrap{position:relative;z-index:2}
+.hero-kicker{display:inline-flex;align-items:center;gap:12px;font:700 12px var(--mono);letter-spacing:.3em;color:var(--gold);margin-bottom:26px}
+.hero-kicker::before,.hero-kicker::after{content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{
+  font:900 clamp(40px,8vw,92px)/1.1 var(--sans);letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff,var(--pur-lt) 55%,var(--pur));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(165,108,255,.35));
+}
+.hero .sub{margin-top:18px;font-size:clamp(16px,2.4vw,22px);color:var(--gold-lt);letter-spacing:.08em}
+.hero .sub b{color:var(--pur-lt)}
+.hero .date{
+  display:inline-block;margin-top:30px;padding:8px 22px;border:1px solid var(--line);border-radius:30px;
+  font:700 13px var(--mono);letter-spacing:.16em;color:var(--dim);background:rgba(28,16,52,.5);
+}
+.hero .date em{font-style:normal;color:var(--gold-lt)}
+.scroll-tip{margin-top:48px;font:11px var(--mono);letter-spacing:.32em;color:var(--muted);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(8px);opacity:1}}
+
+/* ---------- 数据条 ---------- */
+.factbar{position:relative;z-index:1}
+.factbar .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2vw,22px)}
+.fact{
+  text-align:center;padding:clamp(20px,3vw,32px) 10px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,rgba(40,22,72,.5),rgba(10,6,18,.5));
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.fact:hover{transform:translateY(-5px);border-color:var(--pur);box-shadow:0 14px 36px rgba(0,0,0,.4),0 0 24px rgba(165,108,255,.2)}
+.fact b{display:block;font:900 clamp(28px,4.6vw,48px)/1 var(--mono);color:var(--pur-lt);text-shadow:0 0 20px rgba(165,108,255,.45)}
+.fact span{display:block;margin-top:10px;font-size:12px;color:var(--dim);letter-spacing:.12em}
+.fact:nth-child(4) b{color:var(--gold-lt)}
+.fact:nth-child(5) b{color:var(--cyan)}
+
+/* ---------- 通用区块 ---------- */
+section.blk{position:relative;z-index:1;padding:clamp(64px,9vw,120px) 0}
+.blk-head{text-align:center;margin-bottom:clamp(38px,5vw,64px)}
+.blk-head .no{font:800 12px var(--mono);letter-spacing:.3em;color:var(--pur);display:block;margin-bottom:10px}
+.blk-head h2{font:900 clamp(28px,4.6vw,48px)/1.2 var(--sans);letter-spacing:.04em;color:var(--ink)}
+.blk-head .en{display:block;margin-top:8px;font:11px var(--mono);letter-spacing:.34em;color:var(--muted)}
+.blk-head::after{content:"";display:block;width:60px;height:2px;margin:20px auto 0;background:linear-gradient(90deg,transparent,var(--pur),transparent)}
+
+/* ---------- 6 站线路 ---------- */
+.stations{position:relative}
+.station-line{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,1.6vw,16px);margin-bottom:20px}
+.station{
+  flex:1 1 150px;max-width:180px;min-width:120px;position:relative;
+  padding:22px 12px 20px;border:1px solid var(--line);border-radius:14px;text-align:center;
+  background:linear-gradient(180deg,rgba(36,20,66,.6),rgba(10,6,18,.6));
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.station:hover{transform:translateY(-6px);border-color:var(--pur);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 22px rgba(165,108,255,.22)}
+.station .dot{position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--pur);border:3px solid var(--bg2);box-shadow:0 0 14px var(--pur)}
+.station .idx{font:800 11px var(--mono);color:var(--gold);letter-spacing:.2em}
+.station h3{margin:12px 0 6px;font-size:clamp(16px,2vw,20px);color:var(--pur-lt);font-weight:700}
+.station p{font-size:12px;color:var(--dim);line-height:1.6}
+.station.hub{border-color:rgba(232,198,106,.55);background:linear-gradient(180deg,rgba(70,50,20,.35),rgba(10,6,18,.6))}
+.station.hub .dot{background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.station.hub h3{color:var(--gold-lt)}
+.station .tag{display:inline-block;margin-top:10px;font:700 10px var(--mono);letter-spacing:.12em;color:var(--gold-lt);padding:2px 8px;border:1px solid rgba(232,198,106,.4);border-radius:10px}
+.line-caption{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+.line-caption b{color:var(--pur-lt)}
+
+/* ---------- 环形换乘圈 ---------- */
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px);align-items:center}
+.loop-visual{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto;width:100%}
+.loop-visual svg{width:100%;height:100%;filter:drop-shadow(0 0 24px rgba(165,108,255,.28))}
+.loop-copy h3{font-size:clamp(20px,2.6vw,28px);color:var(--gold-lt);margin-bottom:14px}
+.loop-copy p{color:var(--dim);font-size:15px;line-height:1.9;margin-bottom:14px}
+.loop-copy strong{color:var(--pur-lt)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{padding:6px 14px;border:1px solid var(--line);border-radius:20px;font-size:12px;color:var(--gold-lt);background:rgba(28,16,52,.5)}
+
+/* ---------- 特色站/工程亮点卡 ---------- */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.6vw,26px)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,26px)}
+.card{
+  padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:16px;
+  background:var(--panel);position:relative;overflow:hidden;transition:transform .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(165,108,255,.6)}
+.card .cn{font:900 clamp(30px,4vw,44px)/1 var(--mono);color:var(--pur);opacity:.3;position:absolute;top:14px;right:20px}
+.card h3{font-size:clamp(17px,2.2vw,21px);color:var(--pur-lt);margin-bottom:12px}
+.card p{font-size:14px;color:var(--dim);line-height:1.85}
+.card .k{color:var(--gold-lt);font-weight:700}
+.card.accent{background:linear-gradient(135deg,rgba(109,59,209,.28),rgba(10,6,18,.6));border-color:rgba(165,108,255,.5)}
+
+/* ---------- 时间轴（后期规划） ---------- */
+.timeline{position:relative;margin-top:10px}
+.timeline::before{content:"";position:absolute;left:22px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--pur),var(--cyan),transparent)}
+.tl-item{position:relative;padding:0 0 34px 66px}
+.tl-item:last-child{padding-bottom:0}
+.tl-node{position:absolute;left:11px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--bg2);border:3px solid var(--pur);box-shadow:0 0 14px rgba(165,108,255,.5)}
+.tl-item.cyan .tl-node{border-color:var(--cyan);box-shadow:0 0 14px rgba(111,227,255,.5)}
+.tl-item.gold .tl-node{border-color:var(--gold);box-shadow:0 0 14px rgba(232,198,106,.5)}
+.tl-item h3{font-size:clamp(17px,2.2vw,21px);color:var(--ink);margin-bottom:4px}
+.tl-item h3 em{font-style:normal;font:700 12px var(--mono);color:var(--gold);margin-left:10px;letter-spacing:.1em}
+.tl-item p{font-size:14px;color:var(--dim);line-height:1.85}
+.tl-item .metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tl-item .metrics span{font:700 11px var(--mono);color:var(--pur-lt);padding:3px 10px;border:1px solid var(--line);border-radius:12px}
+
+/* ---------- 愿景带 ---------- */
+.vision{text-align:center;padding:clamp(50px,7vw,90px) 0}
+.vision .big{font:900 clamp(24px,4vw,44px)/1.4 var(--sans);letter-spacing:.04em;
+  background:linear-gradient(90deg,var(--pur-lt),var(--gold-lt),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.vision p{margin-top:16px;color:var(--dim);font-size:15px;max-width:760px;margin-left:auto;margin-right:auto;line-height:1.9}
+
+/* ---------- 页脚 ---------- */
+footer{position:relative;z-index:1;text-align:center;padding:40px 20px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer .sig{color:var(--pur-lt);font-weight:700;font-size:14px;margin-bottom:8px}
+footer a{color:var(--gold-lt);border-bottom:1px dotted var(--gold)}
+
+/* ---------- 滚动渐显 ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:900px){
+  .factbar .wrap{grid-template-columns:repeat(3,1fr)}
+  .loop,.grid2,.grid3{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .factbar .wrap{grid-template-columns:repeat(2,1fr)}
+  .topbar nav{display:none}
+  .station{flex:1 1 42%;max-width:none}
+  .timeline::before{left:10px}
+  .tl-item{padding-left:44px}
+  .tl-node{left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-brand">无锡地铁 <i>·</i> 4号线二期</div>
+    <nav>
+      <a href="#stations">车站</a>
+      <a href="#loop">换乘圈</a>
+      <a href="#future">后期规划</a>
+      <a href="#vision">愿景</a>
+    </nav>
+    <a class="tb-back" href="index.html?v=20261214a">← 返回主页</a>
+  </div>
+</div>
+
+<!-- 英雄区 -->
+<header class="hero">
+  <div class="wrap">
+    <span class="hero-kicker">WUXI METRO LINE 4 PHASE II</span>
+    <h1>轨道上的无锡</h1>
+    <p class="sub">4号线二期 <b>正式开通运营</b> · 浪漫紫，向东延伸</p>
+    <span class="date">开通日期 <em>2026 年 12 月 14 日</em> · 丁未年冬</span>
+    <div class="scroll-tip">SCROLL TO EXPLORE ↓</div>
+  </div>
+</header>
+
+<!-- 数据条 -->
+<div class="factbar">
+  <div class="wrap">
+    <div class="fact reveal"><b>8.3</b><span>线路长度 / 公里</span></div>
+    <div class="fact reveal"><b>6</b><span>地下车站 / 座</span></div>
+    <div class="fact reveal"><b>150+</b><span>线网里程 / 公里</span></div>
+    <div class="fact reveal"><b>7<span style="font-size:.5em;display:inline">min</span></b><span>白天行车间隔</span></div>
+    <div class="fact reveal"><b>16.45</b><span>试乘客流 / 万人次</span></div>
+  </div>
+</div>
+
+<!-- 6 站 -->
+<section class="blk" id="stations">
+  <div class="wrap">
+    <div class="blk-head reveal"><span class="no">01 / STATIONS</span><h2>六站一线 · 贯通东西</h2><span class="en">FROM BOLAN CENTER TO XISHI ROAD</span></div>
+    <div class="stations">
+      <div class="station-line">
+        <div class="station reveal"><span class="dot"></span><span class="idx">01</span><h3>瑞景道站</h3><p>起点首站 · 具区路车辆段衔接</p></div>
+        <div class="station reveal"><span class="dot"></span><span class="idx">02</span><h3>华庄站</h3><p>服务华庄片区 · 直达惠山古镇</p></div>
+        <div class="station reveal"><span class="dot"></span><span class="idx">03</span><h3>交响音乐厅站</h3><p>特色站 · 江南水乡曲线 + 水蓝流动</p><span class="tag">网红打卡</span></div>
+      </div>
+      <div class="station-line">
+        <div class="station reveal"><span class="dot"></span><span class="idx">04</span><h3>新安站</h3><p>直达无锡软件园 · 科创通勤</p></div>
+        <div class="station hub reveal"><span class="dot"></span><span class="idx">05</span><h3>无锡新区站</h3><p>地铁3号线 · 沪宁城际高铁 · 机场方向</p><span class="tag">三线换乘</span></div>
+        <div class="station reveal"><span class="dot"></span><span class="idx">06</span><h3>锡士路站</h3><p>终点站 · 预留向东延伸条件</p></div>
+      </div>
+    </div>
+    <p class="line-caption reveal">线路起于既有 4 号线一期 <b>博览中心站</b>，沿震泽路、新华路向东敷设，止于 <b>锡士路站</b>，与一期贯通运营。</p>
+  </div>
+</section>
+
+<!-- 环形换乘圈 -->
+<section class="blk" id="loop">
+  <div class="wrap">
+    <div class="blk-head reveal"><span class="no">02 / NETWORK</span><h2>一个大写的「C」</h2><span class="en">THE BIGGEST RING TRANSFER LOOP</span></div>
+    <div class="loop">
+      <div class="loop-visual reveal">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a56cff"/><stop offset="1" stop-color="#6fe3ff"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M90 90 A130 130 0 1 1 90 310" fill="none" stroke="url(#lg)" stroke-width="14" stroke-linecap="round" filter="url(#glow)" opacity=".9"/>
+          <path d="M120 110 A100 100 0 1 0 120 290" fill="none" stroke="#e8c66a" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+          <!-- 换乘节点 -->
+          <circle cx="90" cy="90" r="9" fill="#d5b8ff"/><circle cx="90" cy="310" r="9" fill="#d5b8ff"/>
+          <circle cx="300" cy="200" r="11" fill="#e8c66a" filter="url(#glow)"/>
+          <circle cx="200" cy="330" r="7" fill="#6fe3ff"/><circle cx="200" cy="70" r="7" fill="#6fe3ff"/>
+          <text x="316" y="205" fill="#ffe6a6" font-size="15" font-family="sans-serif">无锡新区站</text>
+          <text x="46" y="76" fill="#d5b8ff" font-size="13" font-family="sans-serif">博览中心</text>
+          <text x="46" y="336" fill="#d5b8ff" font-size="13" font-family="sans-serif">刘潭</text>
+          <text x="200" y="205" fill="#a99cc6" font-size="14" font-family="sans-serif" text-anchor="middle">环形换乘圈</text>
+        </svg>
+      </div>
+      <div class="loop-copy reveal">
+        <h3>从「单线」走向「成网」</h3>
+        <p>4 号线一、二期拼出的半圆，与 <strong>2 号线、3 号线</strong>衔接，构成一个不太规则的椭圆——无锡地铁<strong>最大的环形换乘圈</strong>。网友说它像给沿线居民比了个心，而它在城市版图上的意义，远不止一个笑脸。</p>
+        <p>线路通车后，线网里程突破 <strong>150 公里</strong>，串联太湖新城会展、文化、居住板块与新吴高新产业集群，搭建起「轨道 + 高铁 + 航空」的多式联运体系。</p>
+        <div class="chips"><span class="chip">4号线贯通运营</span><span class="chip">2/3号线换乘</span><span class="chip">无锡新区站</span><span class="chip">硕放机场枢纽</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 工程亮点 & 特色站 -->
+<section class="blk">
+  <div class="wrap">
+    <div class="blk-head reveal"><span class="no">03 / HIGHLIGHTS</span><h2>浪漫紫，藏着硬核科技</h2><span class="en">ENGINEERING &amp; DESIGN</span></div>
+    <div class="grid2">
+      <div class="card accent reveal"><span class="cn">01</span><h3>「阿紫 PLUS」列车</h3><p>中车株机造，车厢首次呈现江南园林<span class="k">月亮门</span>造型，43 寸超大屏、USB 与无线双模充电、全套静音优化。试乘期间成为热门打卡地。</p></div>
+      <div class="card reveal"><span class="cn">02</span><h3>交响音乐厅站</h3><p>纯白基底 + 水蓝色流动曲线，把江南水乡韵律融入地下空间。86 寸 4K 一体化大屏与屏蔽门融为一体，第三卫生间兼顾母婴、无障碍与儿童。</p></div>
+      <div class="card reveal"><span class="cn">03</span><h3>毫米级穿城</h3><p>盾构下穿京杭大运河、京沪铁路、沪宁城际与既有 3 号线。AR 全景成像平台 + BIM 三维建模 + 千余监测点，京沪铁路最大变形仅 <span class="k">1.41 毫米</span>，刷新行业纪录。</p></div>
+      <div class="card reveal"><span class="cn">04</span><h3>惠民出行</h3><p>起步价 2 元不变，晚 8 点前约 7 分钟一班、之后约 10 分钟。1、2、3 号线共 29 座关联车站间票价同步下调，博览中心站、锡士路站开行多点始发列车。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 后期规划 -->
+<section class="blk" id="future">
+  <div class="wrap">
+    <div class="blk-head reveal"><span class="no">04 / THE FUTURE</span><h2>轨道上的无锡 · 下一步</h2><span class="en">WHAT COMES NEXT</span></div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="tl-node"></span>
+        <h3>4 号线二期 · 先行收官 <em>已开通</em></h3>
+        <p>第三期建设规划的先行工程，8.3 公里、6 座地下站。今天正式开通，为后续新线建设积累了可复制的监管与施工经验。</p>
+        <div class="metrics"><span>8.3 km</span><span>6 座车站</span><span>2026-12-14 开通</span></div>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-node"></span>
+        <h3>5 号线 · 横贯东西 <em>在建</em></h3>
+        <p>自鼋头渚唐城站至新韵路站，全长约 <strong>28.9 公里</strong>，全地下线。穿湖掘进推进中，鼋头渚站备受期待——未来去鼋头渚看樱花可坐地铁直达。</p>
+        <div class="metrics"><span>28.9 km</span><span>全地下</span><span>穿湖盾构</span></div>
+      </div>
+      <div class="tl-item cyan reveal">
+        <span class="tl-node"></span>
+        <h3>6 号线 · 双核联动 <em>在建</em></h3>
+        <p>串联太湖新城与老城核心区，约 18 座车站，串联贡湖湾湿地公园、奥体中心、蠡湖风景区、市妇儿中心与三阳广场。是名副其实的「换乘王」——三阳广场、周潭桥等站实现多线换乘。</p>
+        <div class="metrics"><span>约 18 站</span><span>换乘王</span><span>奥体中心</span></div>
+      </div>
+      <div class="tl-item cyan reveal">
+        <span class="tl-node"></span>
+        <h3>锡宜 S2 线 · 锡宜联通 <em>在建 · 预计 2029</em></h3>
+        <p>承载锡宜两地通勤期盼，以「锡望号」「熙怡号」超大直径盾构穿太湖。设东氿广场、马山、大学城、宜兴等站，预计 2029 年全线开通运营。</p>
+        <div class="metrics"><span>锡宜线</span><span>穿湖盾构</span><span>2029 预计通车</span></div>
+      </div>
+      <div class="tl-item gold reveal">
+        <span class="tl-node"></span>
+        <h3>「四线共建 · 一线通车」 <em>2026 格局</em></h3>
+        <p>十五五开局之年，无锡进入史上规模最大的多线共建周期，在建总里程超 <strong>120 公里</strong>，同步推进 4 号线二期收官、5 号线穿湖、6 号线攻坚、S2 线锡宜联通，「一体两翼」格局加快成型。</p>
+        <div class="metrics"><span>在建 120+ km</span><span>四线共建</span><span>一体两翼</span></div>
+      </div>
+      <div class="tl-item gold reveal">
+        <span class="tl-node"></span>
+        <h3>远期愿景 · 8 线 1 支线 <em>规划</em></h3>
+        <p>无锡轨道交通远期线网规划由 <strong>8 条线路和 1 条支线</strong>组成，总长约 297 公里。4 号线东端已预留延伸条件，远期接入苏州、上海轨交，助无锡融入长三角一体化。</p>
+        <div class="metrics"><span>8 线 1 支线</span><span>约 297 km</span><span>接入苏沪</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 愿景 -->
+<section class="vision" id="vision">
+  <div class="wrap reveal">
+    <div class="big">轨道延伸的地方，<br>就是城市生长的方向。</div>
+    <p>从一条线到一张网，从「单线运营」到「网络化运营」。今天开通的 4 号线二期，不只是 8.3 公里的地下铁道，更是太湖新城与高新区之间的产业纽带、人才动脉与民生承诺。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="sig">❖ 庆祝无锡地铁 4 号线二期正式开通运营 ❖</div>
+  <p>资料依据：无锡日报 / 无锡博报 / 新华日报交汇点 / 无锡市住建局 / 国家发改委第三期建设规划批复等公开报道 · 数据以官方发布为准</p>
+  <p style="margin-top:8px"><a href="index.html?v=20261214a">返回方cheng的主页</a> · 手写 HTML &amp; CSS · 无框架</p>
+</footer>
+
+<script>
+// 滚动渐显
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

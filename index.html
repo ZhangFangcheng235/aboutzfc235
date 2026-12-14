@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=ZCOOL+XiaoWei&family=ZCOOL+QingKe+HuangYou&family=Long+Cang&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230e3833'/%3E%3Ctext x='32' y='46' font-family='Songti SC,SimSun,serif' font-weight='bold' font-size='38' fill='%23e3b23c' text-anchor='middle'%3E%E7%A6%8F%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0a2a26">
-<link rel="stylesheet" href="css/style.css?v=20261213a">
+<link rel="stylesheet" href="css/style.css?v=20261214a">
 </head>
 <body>
 
@@ -51,7 +51,8 @@
     <a href="#support">支持</a>
     <a href="#wufu">集卡</a>
     <a href="encyclopedia.html?v=20261118a" class="nav-wiki">百科</a>
-    <a href="#contact">联系</a>
+    <a href="wuxi-metro.html?v=20261214a" class="nav-metro">地铁</a>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换网站主题" title="切换主题"><span class="tt-dot"></span><span class="tt-label">换肤</span></button>
   </nav>
 </header>
 
@@ -182,6 +183,18 @@
       <span class="d">方程的工艺百科全书 · 8 卷 41 门 · 语言 / 操作系统 / 网络攻防 / 医学 / rcl 语录 / 实体 / 宗教 / 物理</span>
       <span class="go">❖</span>
     </a>
+    <a class="row row-jnl" href="#jnlos">
+      <span class="t">JNL OS</span>
+      <span class="leader"></span>
+      <span class="d">Java Net Lava OS · 自研 Linux 发行版 · 双官网入口</span>
+      <span class="go">◈</span>
+    </a>
+    <a class="row row-metro" href="wuxi-metro.html?v=20261214a">
+      <span class="t">无锡地铁</span>
+      <span class="leader"></span>
+      <span class="d">4 号线二期开通纪念 · 后期规划一览</span>
+      <span class="go">❖</span>
+    </a>
     <a class="row" href="live.html">
       <span class="t">直播间</span>
       <span class="leader"></span>
@@ -216,6 +229,47 @@
 </section>
 
 </div><!-- /duo -->
+
+<!-- JNL OS 专栏 -->
+<section id="jnlos" class="jnlos-sec">
+  <div class="sec-head">
+    <span class="sec-num jnl-num">◈</span>
+    <h2>JNL OS</h2>
+    <span class="rule"></span>
+    <span class="en">JAVA NET LAVA OS</span>
+  </div>
+  <div class="jnl-feature panel">
+    <div class="jnl-ring" aria-hidden="true">
+      <span class="jr-core">JNL</span>
+      <span class="jr-orbit"></span>
+    </div>
+    <div class="jnl-copy">
+      <p class="jnl-kicker">JAVA NET LAVA OS · 官方发行</p>
+      <h3>一台真正属于你的电脑</h3>
+      <p class="jnl-desc">自有内核基线，自建用户空间。从启动介质到桌面体验，每一行都掌握在自己手里。这不是又一个换皮发行版，而是一套从内核到桌面都自研掌控的 Linux 发行版。</p>
+      <div class="jnl-specs">
+        <div><b>v0.7.0</b><span>当前版本</span></div>
+        <div><b>7.4-rc1</b><span>内核基线</span></div>
+        <div><b>Plasma 6</b><span>桌面环境</span></div>
+        <div><b>8 步</b><span>图形装机</span></div>
+        <div><b>三重</b><span>安全启动</span></div>
+      </div>
+      <p class="jnl-note">官网现状（KDE Plasma 6 / v0.7.0）比百科记录的 2026-11-15 版本更新，以官网为准。</p>
+    </div>
+  </div>
+  <div class="jnl-entries">
+    <a class="jnl-entry primary" href="https://www.jnlos.top/" target="_blank" rel="noopener">
+      <span class="je-mark">01</span>
+      <span class="je-main"><b>官方主站</b><i>www.jnlos.top</i></span>
+      <span class="je-go">↗</span>
+    </a>
+    <a class="jnl-entry" href="https://jnlos.netlify.app/" target="_blank" rel="noopener">
+      <span class="je-mark">02</span>
+      <span class="je-main"><b>备用站点</b><i>jnlos.netlify.app</i></span>
+      <span class="je-go">↗</span>
+    </a>
+  </div>
+</section>
 
 <!-- 技术支持 -->
 <section id="support">
@@ -625,6 +679,6 @@
 
 <audio id="bgm" preload="auto"></audio>
 
-<script src="js/main.js?v=20261213a" defer></script>
+<script src="js/main.js?v=20261214a" defer></script>
 </body>
 </html>

@@ -1602,3 +1602,171 @@ nav a.nav-wiki:hover{text-shadow:0 0 14px rgba(227,178,60,.8)}
   nav{gap:5px;font-size:11.5px}
   nav a{padding:2px 1px}
 }
+
+/* =========================================================
+   Java Net Lava OS 专栏 —— 环形能量主视觉 + 双官网入口
+   ========================================================= */
+.jnlos-sec{padding-top:clamp(20px,3vw,36px)}
+.sec-num.jnl-num{background:radial-gradient(circle at 38% 30%,var(--jade),var(--cyan));font-size:20px}
+.jnl-feature{
+  display:grid;grid-template-columns:minmax(180px,300px) 1fr;
+  gap:clamp(24px,4vw,52px);align-items:center;
+  max-width:1180px;margin:0 auto;
+  position:relative;overflow:hidden;
+}
+.jnl-feature::before{ /* 环形能量辉光 */
+  content:"";position:absolute;left:-8%;top:-40%;width:46%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,214,168,.16),transparent 66%);pointer-events:none;
+}
+.jnl-ring{
+  position:relative;width:clamp(150px,20vw,240px);aspect-ratio:1;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;
+}
+.jr-core{
+  position:relative;z-index:2;
+  font:800 clamp(38px,6vw,64px)/1 var(--mono);letter-spacing:.06em;
+  color:var(--jade-lt,var(--gold-lt));text-shadow:0 0 26px rgba(79,214,168,.6);
+}
+.jnl-ring::before{ /* 双环 */
+  content:"";position:absolute;inset:6%;border-radius:50%;
+  border:2px solid rgba(79,214,168,.75);
+  border-top-color:transparent;border-bottom-color:rgba(227,178,60,.5);
+  box-shadow:0 0 34px rgba(79,214,168,.35),inset 0 0 30px rgba(79,214,168,.2);
+  animation:jnlSpin 12s linear infinite;
+}
+.jnl-ring::after{ /* 内环刻度 */
+  content:"";position:absolute;inset:18%;border-radius:50%;
+  border:1px dashed rgba(227,178,60,.5);animation:jnlSpin 20s linear infinite reverse;
+}
+.jr-orbit{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(227,178,60,.28);animation:jnlPulse 3.6s ease-in-out infinite}
+@keyframes jnlSpin{to{transform:rotate(360deg)}}
+@keyframes jnlPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+.jnl-kicker{font:700 11px var(--mono);letter-spacing:.32em;color:var(--gold);margin-bottom:10px}
+.jnl-copy h3{font:700 clamp(24px,3.6vw,40px)/1.25 var(--serif);color:var(--gold-lt);letter-spacing:.04em;margin-bottom:14px;text-shadow:0 2px 16px rgba(227,178,60,.3)}
+.jnl-desc{font-size:clamp(14px,1.5vw,16.5px);line-height:1.9;color:var(--ink);opacity:.92}
+.jnl-specs{display:flex;flex-wrap:wrap;gap:clamp(14px,2.4vw,30px);margin-top:clamp(18px,2.6vw,28px)}
+.jnl-specs div{display:flex;flex-direction:column;gap:2px;padding-right:clamp(12px,2vw,24px);border-right:1px solid var(--line)}
+.jnl-specs div:last-child{border-right:0}
+.jnl-specs b{font:800 clamp(18px,2.4vw,26px)/1 var(--mono);color:var(--jade);text-shadow:0 0 12px rgba(79,214,168,.4)}
+.jnl-specs span{font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.jnl-note{margin-top:16px;font-size:11.5px;color:var(--dim);opacity:.8;line-height:1.6}
+.jnl-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,24px);max-width:1180px;margin:clamp(18px,2.6vw,28px) auto 0}
+.jnl-entry{
+  display:flex;align-items:center;gap:18px;text-decoration:none;
+  padding:clamp(18px,2.4vw,26px);border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(135deg,rgba(79,214,168,.07),rgba(8,36,32,.6));
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.jnl-entry:hover{transform:translateY(-4px);border-color:var(--jade);box-shadow:0 12px 34px rgba(0,0,0,.42),0 0 22px rgba(79,214,168,.18)}
+.jnl-entry.primary{background:linear-gradient(135deg,rgba(79,214,168,.16),rgba(8,36,32,.6));border-color:rgba(79,214,168,.55)}
+.je-mark{font:800 15px var(--mono);color:var(--gold);opacity:.7}
+.je-main{flex:1;display:flex;flex-direction:column;gap:2px}
+.je-main b{font-size:clamp(16px,2vw,20px);color:var(--gold-lt)}
+.je-main i{font:12px var(--mono);color:var(--dim);font-style:normal;word-break:break-all}
+.je-go{font-size:22px;color:var(--jade);transition:transform .28s}
+.jnl-entry:hover .je-go{transform:translate(3px,-3px)}
+@media (max-width:760px){
+  .jnl-feature{grid-template-columns:1fr;text-align:center;gap:18px}
+  .jnl-specs{justify-content:center}
+  .jnl-specs div{border-right:0;padding:0 10px}
+  .jnl-entries{grid-template-columns:1fr}
+}
+
+/* =========================================================
+   主题切换按钮（导航内）
+   ========================================================= */
+.theme-toggle{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  font:700 13px var(--serif);letter-spacing:.14em;color:var(--dim);
+  background:rgba(8,40,36,.5);border:1px solid var(--line);border-radius:20px;
+  padding:3px 11px;transition:color .25s,border-color .25s,background .25s;
+}
+.theme-toggle:hover{color:var(--gold-lt);border-color:var(--gold)}
+.theme-toggle .tt-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--jade));box-shadow:0 0 8px rgba(227,178,60,.6)}
+.theme-toggle .tt-label{white-space:nowrap}
+
+/* =========================================================
+   主题：南孚国际版 · 高端科技风（近黑底 / 冷白字 / 电光蓝 / 环形能量 / 大留白）
+   ========================================================= */
+html[data-theme="nanfu"]{
+  --bg:#07080b;
+  --ink:#eef2f7;
+  --dim:#9aa6b6;
+  --red:#3d7bff;
+  --red-deep:#12306b;
+  --gold:#5a8cff;
+  --gold-lt:#dbe8ff;
+  --gold-dp:#2b5fd0;
+  --jade:#39d7ff;
+  --cyan:#7aa8ff;
+  --line:rgba(150,180,230,.26);
+  --deep1:#07080b;
+  --deep2:#0c1018;
+  --deep3:#141b28;
+  --serif:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Roboto Mono",ui-monospace,monospace;
+}
+/* 近黑金属渐变底 —— 去掉宣纸洒金，换成冷光晕 + 细网格 */
+html[data-theme="nanfu"] body{
+  background:
+    radial-gradient(80% 50% at 50% -6%, rgba(58,120,220,.16), transparent 60%),
+    radial-gradient(60% 40% at 100% 100%, rgba(57,215,255,.08), transparent 62%),
+    linear-gradient(180deg,#0b0f17 0%,#07080b 55%,#050609 100%);
+}
+html[data-theme="nanfu"] body::before{
+  background-image:linear-gradient(rgba(150,180,230,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(150,180,230,.045) 1px,transparent 1px);
+  background-size:64px 64px;background-position:center top;opacity:.6;
+}
+html[data-theme="nanfu"] ::selection{background:var(--jade);color:#04070c}
+/* 首屏：去掉山水剪影与春节装饰，换极简冷光 */
+html[data-theme="nanfu"] .hero{background:radial-gradient(100% 80% at 50% 0%,rgba(40,90,170,.18),transparent 70%)}
+html[data-theme="nanfu"] .hero::before{
+  background:radial-gradient(60% 100% at 50% 120%,rgba(57,215,255,.12),transparent 62%);
+}
+html[data-theme="nanfu"] .lantern,
+html[data-theme="nanfu"] .clouds,
+html[data-theme="nanfu"] .pumpkins,
+html[data-theme="nanfu"] .fog,
+html[data-theme="nanfu"] .fws,
+html[data-theme="nanfu"] .duilian{display:none!important}
+/* 标题/分隔线：去灯笼图标，改冷色细线 */
+html[data-theme="nanfu"] .sec-head h2{letter-spacing:.14em;text-indent:.14em;text-shadow:0 0 22px rgba(90,140,255,.35)}
+html[data-theme="nanfu"] .sec-head h2::before{
+  width:8px;height:8px;margin-right:14px;border-radius:50%;
+  background:radial-gradient(circle,#dbe8ff,var(--jade));
+  box-shadow:0 0 14px var(--jade);
+}
+html[data-theme="nanfu"] .sec-head .rule{background:linear-gradient(90deg,transparent,rgba(122,168,255,.55) 30%,rgba(122,168,255,.55) 70%,transparent)}
+html[data-theme="nanfu"] .sec-head .rule::before,html[data-theme="nanfu"] .sec-head .rule::after{background:var(--jade);box-shadow:0 0 10px var(--jade)}
+html[data-theme="nanfu"] .sec-num{background:radial-gradient(circle at 38% 30%,#dbe8ff,var(--gold));color:#04070c;box-shadow:0 0 22px rgba(90,140,255,.55)}
+html[data-theme="nanfu"] .sec-num.jnl-num{background:radial-gradient(circle at 38% 30%,var(--jade),var(--cyan))}
+/* 请柬面板：高对比深玻璃 */
+html[data-theme="nanfu"] .panel{
+  background:
+    linear-gradient(var(--jade),var(--jade)) left 0 top 0/18px 2px no-repeat,
+    linear-gradient(var(--jade),var(--jade)) left 0 top 0/2px 18px no-repeat,
+    linear-gradient(180deg,rgba(20,27,40,.72),rgba(7,8,11,.86));
+  border-color:rgba(150,180,230,.24);border-radius:8px;
+}
+html[data-theme="nanfu"] .row:hover{background:linear-gradient(90deg,rgba(90,140,255,.14),transparent 70%)}
+html[data-theme="nanfu"] .row .t{font-weight:800;letter-spacing:.04em}
+html[data-theme="nanfu"] .row .go{color:var(--jade);text-shadow:0 0 12px rgba(57,215,255,.6)}
+/* JNL 专栏环：冷蓝能量环 */
+html[data-theme="nanfu"] .jnl-ring::before{border-top-color:transparent;border-bottom-color:rgba(57,215,255,.6);box-shadow:0 0 40px rgba(57,215,255,.45),inset 0 0 30px rgba(57,215,255,.25)}
+html[data-theme="nanfu"] .jr-core{text-shadow:0 0 28px rgba(57,215,255,.75)}
+html[data-theme="nanfu"] .jnl-specs b{color:var(--jade);text-shadow:0 0 14px rgba(57,215,255,.5)}
+html[data-theme="nanfu"] .jnl-entry{background:linear-gradient(135deg,rgba(57,215,255,.08),rgba(7,8,11,.8));border-radius:8px}
+html[data-theme="nanfu"] .jnl-entry.primary{background:linear-gradient(135deg,rgba(57,215,255,.16),rgba(7,8,11,.8));border-color:rgba(57,215,255,.55)}
+/* 序幕：高端主题下极简黑金（保留开幕交互，仅换色） */
+html[data-theme="nanfu"] .prelude .curtain{
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 1px,transparent 1px 56px),linear-gradient(140deg,#0c1018,#050609 60%,#101728);
+  box-shadow:inset 0 0 140px rgba(0,0,0,.7);
+}
+html[data-theme="nanfu"] .prelude .curtain::before{background:linear-gradient(180deg,#dbe8ff,var(--gold));box-shadow:0 2px 16px rgba(122,168,255,.6)}
+html[data-theme="nanfu"] .prelude .curtain::after{background:repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 18px) bottom/100% 8px no-repeat,linear-gradient(180deg,transparent,var(--gold));opacity:.6}
+html[data-theme="nanfu"] .slam-title,html[data-theme="nanfu"] .slam-sub{font-family:var(--serif);text-shadow:0 0 26px rgba(122,168,255,.6)}
+/* 主题切换按钮在高版下 */
+html[data-theme="nanfu"] .theme-toggle{border-color:rgba(150,180,230,.3);background:rgba(12,16,24,.7)}
+html[data-theme="nanfu"] .theme-toggle .tt-dot{background:linear-gradient(135deg,var(--jade),var(--gold));box-shadow:0 0 8px rgba(57,215,255,.7)}
+/* 首屏名字高对比 */
+html[data-theme="nanfu"] .hero-left h1{font-weight:800;letter-spacing:.02em;text-shadow:0 0 30px rgba(122,168,255,.35)}
