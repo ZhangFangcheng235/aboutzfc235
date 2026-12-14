@@ -1770,3 +1770,121 @@ html[data-theme="nanfu"] .theme-toggle{border-color:rgba(150,180,230,.3);backgro
 html[data-theme="nanfu"] .theme-toggle .tt-dot{background:linear-gradient(135deg,var(--jade),var(--gold));box-shadow:0 0 8px rgba(57,215,255,.7)}
 /* 首屏名字高对比 */
 html[data-theme="nanfu"] .hero-left h1{font-weight:800;letter-spacing:.02em;text-shadow:0 0 30px rgba(122,168,255,.35)}
+
+/* =========================================================
+   主题切换动画：各区块从不同方向错落位移淡入（左/上/右/下循环）
+   ========================================================= */
+@keyframes shiftLeft { from{opacity:0;transform:translate3d(-58px,0,0)} to{opacity:1;transform:translate3d(0,0,0)} }
+@keyframes shiftRight{ from{opacity:0;transform:translate3d(58px,0,0)}  to{opacity:1;transform:translate3d(0,0,0)} }
+@keyframes shiftUp   { from{opacity:0;transform:translate3d(0,-42px,0)} to{opacity:1;transform:translate3d(0,0,0)} }
+@keyframes shiftDown { from{opacity:0;transform:translate3d(0,42px,0)}  to{opacity:1;transform:translate3d(0,0,0)} }
+.shift-in{
+  animation-duration:.58s;
+  animation-timing-function:cubic-bezier(.2,.85,.25,1);
+  animation-fill-mode:both;
+  animation-delay:var(--sd,0ms);
+  will-change:transform,opacity;
+}
+.shift-in[data-shift="left"] {animation-name:shiftLeft}
+.shift-in[data-shift="right"]{animation-name:shiftRight}
+.shift-in[data-shift="up"]   {animation-name:shiftUp}
+.shift-in[data-shift="down"] {animation-name:shiftDown}
+
+/* =========================================================
+   高端主题 · 布局重构（扁平 / 简约 / 大留白 / 深空冷蓝）
+   去掉春节装饰、背景音乐、集卡；重排首屏与分区为编辑式单栏
+   ========================================================= */
+/* 彻底隐藏：序幕 / 音乐台 / 集卡区块与浮层 / 导航集卡入口 */
+html[data-theme="nanfu"] .prelude,
+html[data-theme="nanfu"] .bgm-bar,
+html[data-theme="nanfu"] #wufu,
+html[data-theme="nanfu"] .draw-ov,
+html[data-theme="nanfu"] .fu-modal,
+html[data-theme="nanfu"] nav a[href="#wufu"]{display:none!important}
+/* 首屏：隐藏全部春节装饰与福印，改单栏编辑式排版 */
+html[data-theme="nanfu"] .fws,
+html[data-theme="nanfu"] .lantern,
+html[data-theme="nanfu"] .clouds,
+html[data-theme="nanfu"] .pumpkins,
+html[data-theme="nanfu"] .fog,
+html[data-theme="nanfu"] .duilian,
+html[data-theme="nanfu"] .fustamp,
+html[data-theme="nanfu"] .orn,
+html[data-theme="nanfu"] .inv-label,
+html[data-theme="nanfu"] .hero-right,
+html[data-theme="nanfu"] .hero-data div:nth-child(n+4){display:none!important}
+html[data-theme="nanfu"] .hero{
+  min-height:clamp(460px,66vh,660px);
+  min-height:clamp(460px,66svh,660px);
+  text-align:left;display:block;
+  padding:clamp(70px,11vw,130px) clamp(20px,6vw,80px);
+  background:radial-gradient(90% 120% at 12% 0%,rgba(58,120,220,.14),transparent 58%);
+}
+html[data-theme="nanfu"] .hero::before{display:none}
+html[data-theme="nanfu"] .hero-grid{
+  display:block;max-width:1080px;margin:0 auto;text-align:left;
+}
+html[data-theme="nanfu"] .hero-left::before{
+  content:"PERSONAL HOMEPAGE · ZHANGFANGCHENG";
+  display:block;font:600 11px/1.6 var(--mono);letter-spacing:.34em;color:var(--jade);
+  margin-bottom:clamp(20px,3vw,32px);
+  padding-bottom:16px;border-bottom:1px solid var(--line);
+}
+html[data-theme="nanfu"] .hero-left h1{
+  margin:0 0 14px;font-weight:800;letter-spacing:-.02em;
+  background:none;color:#f3f7ff;
+  -webkit-text-fill-color:#f3f7ff;
+  filter:none;text-shadow:none;
+}
+html[data-theme="nanfu"] .inv-alias{font:400 clamp(15px,2vw,19px) var(--mono);letter-spacing:.06em;color:var(--dim);text-shadow:none}
+html[data-theme="nanfu"] .inv-alias i{color:var(--jade);text-shadow:none}
+html[data-theme="nanfu"] .hero-data{
+  justify-content:flex-start;flex-wrap:wrap;gap:0;
+  margin-top:clamp(38px,6vw,64px);border-top:1px solid var(--line);padding-top:22px;
+}
+html[data-theme="nanfu"] .hero-data div{
+  border:0;border-radius:0;background:none;box-shadow:none;
+  padding:6px clamp(20px,3vw,38px) 6px 0;
+}
+html[data-theme="nanfu"] .hero-data dt{font-size:10px;letter-spacing:.2em;color:var(--dim)}
+html[data-theme="nanfu"] .hero-data dd{font:700 14px var(--mono);color:var(--ink);text-shadow:none;letter-spacing:.02em}
+html[data-theme="nanfu"] .hero-data dd.cd::after{color:var(--dim)}
+/* 分区标题：由「居中圆章 + 灯笼」改为左对齐编辑式序号行 */
+html[data-theme="nanfu"] .sec-head{
+  flex-direction:row;align-items:baseline;gap:14px;
+  text-align:left;margin-bottom:clamp(24px,3.2vw,36px);
+  border-bottom:1px solid var(--line);padding-bottom:14px;
+}
+html[data-theme="nanfu"] .sec-num{
+  width:auto;height:auto;border-radius:0;background:none;box-shadow:none;
+  font:700 12px/1 var(--mono);letter-spacing:.12em;color:var(--jade);padding:0;
+}
+html[data-theme="nanfu"] .sec-head h2{
+  font:700 clamp(22px,3vw,30px)/1.2 var(--sans,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif);
+  letter-spacing:.06em;text-indent:0;color:var(--ink);text-shadow:none;
+}
+html[data-theme="nanfu"] .sec-head h2::before{display:none}
+html[data-theme="nanfu"] .sec-head .rule{display:none}
+html[data-theme="nanfu"] .sec-head .en{margin-left:auto;order:3;font-size:10px;color:var(--dim)}
+/* 关于 × 链接：双栏改单栏纵向流，卡片扁平无角饰 */
+html[data-theme="nanfu"] .duo{grid-template-columns:1fr;gap:clamp(34px,5vw,56px)}
+html[data-theme="nanfu"] .duo section{padding:0}
+html[data-theme="nanfu"] .panel{
+  border-radius:4px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(20,27,40,.5),rgba(7,8,11,.72));
+  padding:clamp(22px,3.4vw,36px);
+}
+html[data-theme="nanfu"] .facts div{border-bottom:1px solid var(--line)}
+html[data-theme="nanfu"] .row{border-bottom:1px solid var(--line)}
+html[data-theme="nanfu"] .row .t{font-weight:700;letter-spacing:.02em}
+/* 联系区：扁平、左对齐 */
+html[data-theme="nanfu"] .contact .panel{text-align:left}
+html[data-theme="nanfu"] .contact .label{letter-spacing:.2em;color:var(--dim)}
+html[data-theme="nanfu"] .contact .mail{color:var(--jade);border-color:var(--line)}
+/* 页脚：去发光，纯文字 */
+html[data-theme="nanfu"] footer .big,
+html[data-theme="nanfu"] footer .secret{text-shadow:none}
+html[data-theme="nanfu"] footer .secret{color:var(--jade)}
+@media (prefers-reduced-motion:reduce){
+  .shift-in{animation:none!important}
+}

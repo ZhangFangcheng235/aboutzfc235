@@ -1,13 +1,16 @@
 // 背景音乐：五曲可选（China P / A / 2 + 恭喜发财 + 过年啦），默认 China P
 // 自动播放被拦截则首次交互启动；支持上一曲/下一曲与列表循环
+// 高端主题（nanfu）下彻底静音：不自动播放、不解除静音
 (function(){
   var au=document.getElementById('bgm'), btn=document.getElementById('bgmBtn'),
       ttl=document.getElementById('bgmTitle'), eq=document.getElementById('bgmEq'),
       chips=document.getElementById('bgmChips'),
       prev=document.getElementById('bgmPrev'), next=document.getElementById('bgmNext');
   if(!au||!btn) return;
+  var themeMuted=document.documentElement.getAttribute('data-theme')==='nanfu'; /* 高端主题禁乐 */
   au.volume=.42;
   au.muted=true;   /* 静音预播：浏览器允许静音自动播放，首次交互立刻出声 */
+  if(themeMuted) au.pause();
   var tracks=[
     {src:'bgm.mp3',        name:'China P'},
     {src:'china_a.mp3',    name:'China A'},
@@ -17,9 +20,9 @@
   ];
   var idx=0, want=true;
   au.src=tracks[idx].src;
-  /* 首次任意交互：解除静音（真正的"自动播放"从这里开始出声） */
+  /* 首次任意交互：解除静音（真正的"自动播放"从这里开始出声）；高端主题保持静音 */
   ['pointerdown','keydown','touchstart'].forEach(function(ev){
-    document.addEventListener(ev,function(){ au.muted=false; },{once:true});
+    document.addEventListener(ev,function(){ if(!themeMuted) au.muted=false; },{once:true});
   });
   function paint(){
     btn.classList.toggle('on',!au.paused);
@@ -32,6 +35,7 @@
     });
   }
   function play(i){
+    if(themeMuted) return;
     idx=((i%tracks.length)+tracks.length)%tracks.length;
     want=true;
     au.src=tracks[idx].src;
@@ -39,10 +43,11 @@
     au.play().catch(paint);
     paint();
   }
-  function kick(){ if(want&&au.paused) au.play().catch(paint); }
+  function kick(){ if(want&&!themeMuted&&au.paused) au.play().catch(paint); }
   document.addEventListener('pointerdown',kick);
   document.addEventListener('keydown',kick);
   btn.addEventListener('click',function(){
+    if(themeMuted) return;
     if(au.paused){ want=true; au.muted=false; au.play().catch(paint); }
     else { want=false; au.pause(); }
     paint();
@@ -56,6 +61,12 @@
   au.addEventListener('ended',function(){ play(idx+1); });  /* 一曲终了，自动下一曲 */
   au.addEventListener('play',paint);
   au.addEventListener('pause',paint);
+  document.addEventListener('themechange',function(e){
+    themeMuted=e.detail==='nanfu';
+    if(themeMuted){ au.pause(); au.muted=true; }
+    else { au.muted=false; if(want&&au.paused) au.play().catch(paint); }
+    paint();
+  });
   kick(); paint();
 })();
 
@@ -65,6 +76,12 @@
   var pre=document.getElementById('prelude');
   if(!pre) return;
   var au=document.getElementById('bgm');
+  /* 高端主题：无春节序幕，直接落幕并放行滚动 */
+  if(document.documentElement.getAttribute('data-theme')==='nanfu'){
+    pre.classList.add('open','done');
+    document.body.classList.add('opened');
+    return;
+  }
   document.documentElement.classList.add('prelock');          /* 开幕期间锁定滚动 */
   var opened=false;
   function open(){
@@ -427,20 +444,53 @@
 })();
 
 // 主题切换：春节鎏金 ↔ 南孚国际版高端风（近黑冷白电蓝），localStorage 记忆
+// 切换瞬间：各区块从不同方向错落位移淡入（左 / 右 / 上 / 下循环，不统一方向）
 (function(){
   var KEY='zfc-theme', root=document.documentElement, btn=document.getElementById('themeToggle');
   if(!btn) return;
   var label=btn.querySelector('.tt-label');
-  function apply(t,name){
+  function apply(t){
     if(t==='nanfu'){root.setAttribute('data-theme','nanfu');if(label)label.textContent='新春';btn.title='切换到春节主题';}
     else{root.removeAttribute('data-theme');if(label)label.textContent='换肤';btn.title='切换到南孚高端主题';}
   }
   var saved=null;
   try{saved=localStorage.getItem(KEY);}catch(e){}
   apply(saved);
+
+  /* ---- 多方向错落位移动画 ---- */
+  var TARGETS=['.topzone','.hero','#about','#links','#jnlos','#support','#wufu','#contact','footer'];
+  var DIRS=['left','up','right','down'];   /* 方向循环：相邻区块永不同向 */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var busy=false;
+  function shiftIn(){
+    if(reduce||busy) return;
+    var els=[];
+    TARGETS.forEach(function(sel){
+      var el=document.querySelector(sel);
+      if(el && getComputedStyle(el).display!=='none') els.push(el);
+    });
+    if(!els.length) return;
+    busy=true;
+    els.forEach(function(el,i){
+      el.style.setProperty('--sd',(i*55)+'ms');
+      el.setAttribute('data-shift',DIRS[i%DIRS.length]);
+      el.classList.add('shift-in');
+    });
+    var last=els[els.length-1];
+    function done(){
+      els.forEach(function(el){ el.classList.remove('shift-in'); el.removeAttribute('data-shift'); el.style.removeProperty('--sd'); });
+      busy=false;
+    }
+    if(last) last.addEventListener('animationend',done,{once:true});
+    else done();
+    setTimeout(done,1400);  /* 兜底清理，防止 animationend 丢失 */
+  }
+
   btn.addEventListener('click',function(){
     var next=root.getAttribute('data-theme')==='nanfu'?'spring':'nanfu';
     apply(next);
     try{localStorage.setItem(KEY,next);}catch(e){}
+    document.dispatchEvent(new CustomEvent('themechange',{detail:next}));
+    shiftIn();
   });
 })();
