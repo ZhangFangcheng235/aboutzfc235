@@ -1888,3 +1888,127 @@ html[data-theme="nanfu"] footer .secret{color:var(--jade)}
 @media (prefers-reduced-motion:reduce){
   .shift-in{animation:none!important}
 }
+
+/* =========================================================
+   高端主题 · 最终压平（扁平 / 单色 / 细线 / 无发光无旋转）
+   仅作用于 nanfu 主题；春节主题保持原有的国潮炫酷风格不变
+   ========================================================= */
+/* 技术支持四卡：统一暗底细线框，去彩色渐变/斜切/玻璃/发光/动画 */
+html[data-theme="nanfu"] .vs2026,
+html[data-theme="nanfu"] .pixelic,
+html[data-theme="nanfu"] .liquid,
+html[data-theme="nanfu"] .futur2092{
+  background:#0b0f18!important;
+  background-image:none!important;
+  border:1px solid var(--line)!important;
+  border-radius:4px!important;
+  clip-path:none!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  animation:none!important;
+  color:var(--ink)!important;
+  min-height:clamp(150px,18vw,190px);
+}
+html[data-theme="nanfu"] .vs2026:hover{box-shadow:none!important;border-color:var(--jade)!important}
+/* 隐藏纯装饰的发光/玻璃/扫描动画层 */
+html[data-theme="nanfu"] .liquid .lgblobs,
+html[data-theme="nanfu"] .liquid .lggrain,
+html[data-theme="nanfu"] .liquid .glass .ring,
+html[data-theme="nanfu"] .liquid .glass .spec,
+html[data-theme="nanfu"] .futur2092::before,
+html[data-theme="nanfu"] .futur2092::after{display:none!important}
+html[data-theme="nanfu"] .liquid .glass{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  padding:clamp(18px,3vw,28px) clamp(22px,3.6vw,36px)!important;
+}
+/* 卡内视觉元素降饱和、停动画，保留结构但安静下来 */
+html[data-theme="nanfu"] .sup .stage,
+html[data-theme="nanfu"] .sup .hud,
+html[data-theme="nanfu"] .sup .bars,
+html[data-theme="nanfu"] .vs2026 .ide{filter:grayscale(1)!important;opacity:.78!important}
+html[data-theme="nanfu"] .sup *,
+html[data-theme="nanfu"] .sup *::before,
+html[data-theme="nanfu"] .sup *::after{animation:none!important}
+/* 卡内文字统一单色，去霓虹发光 */
+html[data-theme="nanfu"] .sup .who,
+html[data-theme="nanfu"] .sup .role,
+html[data-theme="nanfu"] .sup .sig,
+html[data-theme="nanfu"] .sup .sig b,
+html[data-theme="nanfu"] .futur2092 .who,
+html[data-theme="nanfu"] .liquid .role,
+html[data-theme="nanfu"] .liquid .who,
+html[data-theme="nanfu"] .liquid .sig{color:var(--ink)!important;text-shadow:none!important}
+html[data-theme="nanfu"] .futur2092 .role{color:var(--jade)!important;text-shadow:none!important}
+html[data-theme="nanfu"] .liquid .pill{
+  background:transparent!important;border-color:var(--line)!important;
+  box-shadow:none!important;backdrop-filter:none!important;color:var(--dim)!important;
+}
+/* JNL 环：停旋转、去发光，静态细线 */
+html[data-theme="nanfu"] .jnl-ring::before,
+html[data-theme="nanfu"] .jnl-ring::after,
+html[data-theme="nanfu"] .jr-orbit{
+  animation:none!important;box-shadow:none!important;
+  border-color:var(--line)!important;border-top-color:var(--line)!important;border-bottom-color:var(--line)!important;
+}
+html[data-theme="nanfu"] .jr-core{text-shadow:none!important;color:var(--ink)!important}
+html[data-theme="nanfu"] .sec-num.jnl-num{
+  background:none!important;box-shadow:none!important;color:var(--jade)!important;
+  font:700 12px/1 var(--mono)!important;
+}
+/* JNL 文案 / 参数 / 入口：去金色发光，扁平细线 */
+html[data-theme="nanfu"] .jnl-kicker{color:var(--jade)!important;text-shadow:none!important}
+html[data-theme="nanfu"] .jnl-copy h3{
+  color:var(--ink)!important;text-shadow:none!important;
+  font-family:var(--sans,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif)!important;
+}
+html[data-theme="nanfu"] .jnl-specs b,
+html[data-theme="nanfu"] .row .go{text-shadow:none!important}
+html[data-theme="nanfu"] .jnl-entry,
+html[data-theme="nanfu"] .jnl-entry.primary{
+  background:#0b0f18!important;border:1px solid var(--line)!important;
+  border-radius:4px!important;box-shadow:none!important;
+}
+html[data-theme="nanfu"] .jnl-entry:hover{transform:none!important;box-shadow:none!important;border-color:var(--jade)!important}
+/* 邮箱：缩小、去发光、细下划线 */
+html[data-theme="nanfu"] .contact .mail{
+  font-size:clamp(18px,2.6vw,28px)!important;color:var(--ink)!important;
+  text-shadow:none!important;border-bottom:1px solid var(--line)!important;
+}
+html[data-theme="nanfu"] .contact .mail:hover{color:var(--jade)!important;text-shadow:none!important}
+/* 主题按钮：去发光点 */
+html[data-theme="nanfu"] .theme-toggle .tt-dot{box-shadow:none!important}
+
+/* 高端主题 · 技术支持卡内彩色残留的最后清理（单色化） */
+html[data-theme="nanfu"] .vs2026 .vslogo,
+html[data-theme="nanfu"] .vs2026 .tab.on,
+html[data-theme="nanfu"] .vs2026 .caret,
+html[data-theme="nanfu"] .vs2026 .lv1,
+html[data-theme="nanfu"] .pixelic .chip,
+html[data-theme="nanfu"] .pixelic .brick,
+html[data-theme="nanfu"] .pixelic .coin,
+html[data-theme="nanfu"] .pixelic .cat,
+html[data-theme="nanfu"] .pixelic .pk,
+html[data-theme="nanfu"] .pixelic .flag,
+html[data-theme="nanfu"] .pixelic .bar span{
+  filter:grayscale(1)!important;
+  background-color:#2a3342!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  border-color:var(--line)!important;
+}
+html[data-theme="nanfu"] .pixelic .stage,
+html[data-theme="nanfu"] .pixelic .bars,
+html[data-theme="nanfu"] .vs2026 .ide{filter:grayscale(1)!important}
+html[data-theme="nanfu"] .pixelic .pins i{background:#2a3342!important;box-shadow:none!important}
+/* 状态栏紫色条 / 2092 霓虹字：最终单色化 */
+html[data-theme="nanfu"] .vs2026 .status,
+html[data-theme="nanfu"] .vs2026 .status *{
+  background:#161c28!important;color:var(--dim)!important;
+  box-shadow:none!important;text-shadow:none!important;border-color:var(--line)!important;
+}
+html[data-theme="nanfu"] .futur2092 .year{
+  color:#2a3342!important;text-shadow:none!important;-webkit-text-stroke:0!important;
+}
+html[data-theme="nanfu"] .futur2092 .chipid{color:var(--jade)!important;text-shadow:none!important}
